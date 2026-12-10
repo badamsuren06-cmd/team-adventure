@@ -1,33 +1,63 @@
+import java.util.HashMap;
 
 /**
- * Write a description of class Room here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Room — адал явдлын нэг өрөө: тайлбар ба гарцууд.
+ * Гарц бүр: чиглэл ("north", "east", ...) → хөрш өрөө.
  */
-public class Room
-{
-    // instance variables - replace the example below with your own
-    private int x;
+public class Room {
+    private String description;
+    private HashMap<String, Room> exits;
 
-    /**
-     * Constructor for objects of class Room
-     */
-    public Room()
-    {
-        // initialise instance variables
-        x = 0;
+    /** roomDescription тайлбартай, гарцгүй өрөө. */
+    public Room(String roomDescription) {
+        description = roomDescription;
+        exits = new HashMap<>();
+    }
+
+    /** Өрөөний тайлбар ("ангид" гэх мэт). */
+    public String getDescription() {
+        return description;
     }
 
     /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
+     * direction зүгт neighbor өрөө рүү гарц тавина.
+     * TODO: exits-д хадгал.
      */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    public void setExit(String direction, Room neighbor) {
+        exits.put(direction, neighbor);
+    }
+
+    /**
+     * direction зүгийн хөрш өрөө; гарц байхгүй бол null.
+     * TODO: exits-ээс ав.
+     */
+    public Room getExit(String direction) {
+        if (direction == null){
+        return null;
+    }
+    return exits.get(direction);
+    }
+
+    /**
+     * "Гарц: north east" — байгаа гарцууд north, east, south, west дарааллаар.
+     * TODO: чиглэл бүрт containsKey-ээр шалга.
+     */
+    public String getExitString() {
+        String[] directions = {"north", "east", "south", "west"};
+        StringBuilder exitsBuilder = new StringBuilder();
+        for (String dir : directions){
+            if (exits.containsKey(dir)){
+                if (exitsBuilder.length() > 0){
+                    exitsBuilder.append(" ");
+                }
+                exitsBuilder.append(dir);
+            }
+        }
+        return "Гарц:" + exitsBuilder;
+    }
+
+    /** "Чи ангид байна." ба дараагийн мөрөнд гарцууд. */
+    public String getLongDescription() {
+        return "Чи " + description + " байна.\n" + getExitString();
     }
 }
