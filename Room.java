@@ -33,9 +33,9 @@ public class Room {
      */
     public Room getExit(String direction) {
         if (direction == null){
-        return null;
-    }
-    return exits.get(direction);
+            return null;
+        }
+        return exits.get(direction);
     }
 
     /**
@@ -43,17 +43,14 @@ public class Room {
      * TODO: чиглэл бүрт containsKey-ээр шалга.
      */
     public String getExitString() {
-        String[] directions = {"north", "east", "south", "west"};
-        StringBuilder exitsBuilder = new StringBuilder();
-        for (String dir : directions){
-            if (exits.containsKey(dir)){
-                if (exitsBuilder.length() > 0){
-                    exitsBuilder.append(" ");
-                }
-                exitsBuilder.append(dir);
+        String text = "Гарц:";
+        String[] order = {"north", "east", "south", "west"};
+        for (String direction : order) {
+            if (exits.containsKey(direction)) {
+                text = text + " " + direction;
             }
         }
-        return "Гарц:" + exitsBuilder;
+        return text;
     }
 
     /** "Чи ангид байна." ба дараагийн мөрөнд гарцууд. */

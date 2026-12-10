@@ -30,14 +30,14 @@ public class GameTest {
         assertEquals("гудамжинд", game.getCurrentRoom().getDescription());
     }
 
-  @Test
-    public void walkToTheRestroom() {
+    @Test
+    public void walkToTheLibrary() {
         game.goRoom("east");
-        game.goRoom("south");
-        game.goRoom("south");
-        assertEquals("Угаалгын өрөө", game.getCurrentRoom().getDescription());
+        game.goRoom("north");
+        String text = game.goRoom("east");
+        assertEquals("Чи номын санд байна.\nГарц: west", text);
     }
-    
+
     @Test
     public void testGoToRoomUpdatesCurrentRoom(){
         Game game = new Game();

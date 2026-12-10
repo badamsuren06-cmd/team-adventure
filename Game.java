@@ -29,7 +29,6 @@ public class Game {
         cafe.setExit("north", lobby);
         restroom.setExit("north", cafe);
         cafe.setExit("south", restroom);
-        
 
         currentRoom = outside;
     }
@@ -45,11 +44,11 @@ public class Game {
      * TODO: currentRoom.getExit-ээр хөрш өрөөг ав.
      */
     public String goRoom(String direction) {
-        Room nextRoom = currentRoom.getExit(direction);
-        if (nextRoom == null){
+        Room next = currentRoom.getExit(direction);
+        if (next == null) {
             return "Тэр зүгт гарц алга!";
         }
-        currentRoom = nextRoom;
+        currentRoom = next;
         return currentRoom.getLongDescription();
     }
 }
