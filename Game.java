@@ -1,6 +1,6 @@
 
 /**
- * Write a description of class Game here.
+ * Write a description of class Room here.
  *
  * @author (your name)
  * @version (a version number or a date)
@@ -11,7 +11,7 @@ public class Game
     private int x;
 
     /**
-     * Constructor for objects of class Game
+     * Constructor for objects of class Room
      */
     public Game()
     {
