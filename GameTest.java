@@ -1,42 +1,50 @@
-
-
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * The test class GameTest.
- *
- * @author  (your name)
- * @version (a version number or a date)
+ * Game-ийн тест: кампус дотор явах.
  */
-public class GameTest
-{
-    /**
-     * Default constructor for test class GameTest
-     */
-    public GameTest()
-    {
-    }
+public class GameTest {
+    private Game game;
 
-    /**
-     * Sets up the test fixture.
-     *
-     * Called before every test case method.
-     */
     @BeforeEach
-    public void setUp()
-    {
+    public void setUp() {
+        game = new Game();
     }
 
-    /**
-     * Tears down the test fixture.
-     *
-     * Called after every test case method.
-     */
-    @AfterEach
-    public void tearDown()
-    {
+    @Test
+    public void startsOutside() {
+        assertEquals("гудамжинд", game.getCurrentRoom().getDescription());
+    }
+
+    @Test
+    public void goEastEntersTheLobby() {
+        game.goRoom("east");
+        assertEquals("iCode Академийн лоббид", game.getCurrentRoom().getDescription());
+    }
+
+    @Test
+    public void wallKeepsYouInPlace() {
+        assertEquals("Тэр зүгт гарц алга!", game.goRoom("west"));
+        assertEquals("гудамжинд", game.getCurrentRoom().getDescription());
+    }
+
+  @Test
+    public void walkToTheRestroom() {
+        game.goRoom("east");
+        game.goRoom("south");
+        game.goRoom("south");
+        assertEquals("Угаалгын өрөө", game.getCurrentRoom().getDescription());
+    }
+    
+    @Test
+    public void testGoToRoomUpdatesCurrentRoom(){
+        Game game = new Game();
+        game.goRoom("east");
+        game.goRoom("south");
+        game.goRoom("south");
+        assertNotNull(game.getCurrentRoom());
+        assertEquals("Угаалгын өрөө", game.getCurrentRoom().getDescription());
     }
 }
