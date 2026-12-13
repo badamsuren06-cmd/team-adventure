@@ -1,5 +1,5 @@
 import java.util.HashMap;
-
+import java.util.ArrayList;
 /**
  * Room — адал явдлын нэг өрөө: тайлбар ба гарцууд.
  * Гарц бүр: чиглэл ("north", "east", ...) → хөрш өрөө.
@@ -7,11 +7,13 @@ import java.util.HashMap;
 public class Room {
     private String description;
     private HashMap<String, Room> exits;
+    private ArrayList<Item> items;
 
     /** roomDescription тайлбартай, гарцгүй өрөө. */
     public Room(String roomDescription) {
         description = roomDescription;
         exits = new HashMap<>();
+        items = new ArrayList<>();
     }
 
     /** Өрөөний тайлбар ("ангид" гэх мэт). */
@@ -51,6 +53,27 @@ public class Room {
             }
         }
         return text;
+    }
+    
+    public void addItem(Item item){
+        items.add(item);
+    }
+    
+    public String getItemString(){
+        String text = "Эд зүйл:";
+        for (Item item : items){
+            text = text + " " + item.getName();
+        }
+        return text;
+    }
+    
+    public Item removeItem(String name){
+        for (int i = 0; i < items.size(); i++){
+            if (items.get(i).getName().equals(name)){
+                return items.remove(i);
+            }
+        }
+        return null;
     }
 
     /** "Чи ангид байна." ба дараагийн мөрөнд гарцууд. */

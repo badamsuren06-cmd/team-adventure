@@ -1,4 +1,4 @@
-
+import java.util.ArrayList;
 /**
  * Game — iCode кампусын текст адал явдал.
  * Өрөөнүүдийг үүсгэж холбоно, тоглогч аль өрөөнд байгааг санана.
@@ -6,6 +6,8 @@
 public class Game {
     private Room currentRoom;
     private String description;
+    private ArrayList<Item> bag;
+    private Parser parser;
 
     /** Газрын зургийг үүсгээд гудамжнаас эхэлнэ. */
     public Game() {
@@ -29,6 +31,12 @@ public class Game {
         cafe.setExit("north", lobby);
         restroom.setExit("north", cafe);
         cafe.setExit("south", restroom);
+        classroom.addItem(new Item("ном"));
+        classroom.addItem(new Item("маркер"));
+        lab.addItem(new Item("ноутбук"));
+        cafe.addItem(new Item("түлхүүр"));
+        bag = new ArrayList<>();
+        parser = new Parser();
 
         currentRoom = outside;
     }
@@ -51,4 +59,46 @@ public class Game {
         currentRoom = next;
         return currentRoom.getLongDescription();
     }
+    
+    public String takeItem(String name){
+        Item item = currentRoom.removeItem(name);
+        if ( item == null){
+            return "Энд тийм зүйл алга!";
+        }
+        bag.add(item);
+        return "Авлаа: " + name;
+    }
+    
+    public String play(String line) {
+        Command command = parser.parse(line);
+        return processCommand(command);
+    }
+    
+    public String processCommand(Command command){
+        String word = command.getCommandWord();
+        if (word == null){
+            return "Юу хийх вэ?";
+        }
+        if (word.equals("go")){
+            if (!command.hasSecondWord()){
+                return "Хаашаа явах вэ?";
+            }
+            return goRoom(command.getSecondWord());
+        }
+        if (word.equals("look")){
+            return currentRoom.getLongDescription();
+        }
+        if (word.equals("take")){
+            if (!command.hasSecondWord()){
+                return "Юуг авах вэ?";
+            }
+             return takeItem(command.getSecondWord());
+        }
+        if (word.equals("quit")){
+            return "Баяртай!";
+        }
+        return "Ийм команд мэдэхгүй: " + word;
+    }
+    
+    
 }
