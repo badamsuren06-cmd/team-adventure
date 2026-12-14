@@ -77,6 +77,18 @@ public class Game {
         return processCommand(parser.parse(line));
     }
     
+    public boolean tryUnlock(String direction) {
+        for (Item item : bag) {
+            if (item instanceof Key) {
+                Key key = (Key) item;
+                if (currentRoom.unlock(direction, key.getCode())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    
     public String goBack(){
         if (history.isEmpty()){
             return "Буцах газар алга!";
