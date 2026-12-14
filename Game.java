@@ -8,6 +8,7 @@ public class Game {
     private String description;
     private ArrayList<Item> bag;
     private Parser parser;
+    private ArrayList<Room> history;
 
     /** Газрын зургийг үүсгээд гудамжнаас эхэлнэ. */
     public Game() {
@@ -35,8 +36,10 @@ public class Game {
         classroom.addItem(new Item("маркер"));
         lab.addItem(new Item("ноутбук"));
         cafe.addItem(new Item("түлхүүр"));
+        currentRoom = outside;
         bag = new ArrayList<>();
         parser = new Parser();
+        history = new ArrayList<>();
 
         currentRoom = outside;
     }
@@ -56,6 +59,7 @@ public class Game {
         if (next == null) {
             return "Тэр зүгт гарц алга!";
         }
+        history.add(currentRoom);
         currentRoom = next;
         return currentRoom.getLongDescription();
     }
@@ -70,8 +74,15 @@ public class Game {
     }
     
     public String play(String line) {
-        Command command = parser.parse(line);
-        return processCommand(command);
+        return processCommand(parser.parse(line));
+    }
+    
+    public String goBack(){
+        if (history.isEmpty()){
+            return "Буцах газар алга!";
+        }
+        currentRoom = history.remove(history.size() - 1);
+        return currentRoom.getLongDescription();
     }
     
     public String processCommand(Command command){
@@ -96,6 +107,9 @@ public class Game {
         }
         if (word.equals("quit")){
             return "Баяртай!";
+        }
+        if (word.equals("back")){
+            return goBack();
         }
         return "Ийм команд мэдэхгүй: " + word;
     }

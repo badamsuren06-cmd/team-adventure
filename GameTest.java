@@ -47,4 +47,19 @@ public class GameTest {
         assertNotNull(game.getCurrentRoom());
         assertEquals("Угаалгын өрөө", game.getCurrentRoom().getDescription());
     }
+
+    @Test
+    public void backTwiceRetracesTheWalk() {
+        game.play("go east");
+        game.play("go north");
+        game.play("back");
+        game.play("back");
+        assertEquals("гудамжинд", game.getCurrentRoom().getDescription());
+    }
+
+    @Test
+    public void wallIsNotRemembered() {
+        game.play("go west");
+        assertEquals("Буцах газар алга!", game.play("back"));
+    }
 }
