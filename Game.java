@@ -32,16 +32,16 @@ public class Game {
         cafe.setExit("north", lobby);
         restroom.setExit("north", cafe);
         cafe.setExit("south", restroom);
+
         classroom.addItem(new Item("ном"));
         classroom.addItem(new Item("маркер"));
         lab.addItem(new Item("ноутбук"));
         cafe.addItem(new Item("түлхүүр"));
+
         currentRoom = outside;
         bag = new ArrayList<>();
         parser = new Parser();
         history = new ArrayList<>();
-
-        currentRoom = outside;
     }
 
     /** Одоо байгаа өрөө. */
@@ -49,21 +49,77 @@ public class Game {
         return currentRoom;
     }
 
-    /**
-     * direction зүгт явна. Гарц байвал шилжээд шинэ өрөөний урт тайлбарыг,
-     * үгүй бол "Тэр зүгт гарц алга!" буцаана.
-     * TODO: currentRoom.getExit-ээр хөрш өрөөг ав.
-     */
+    /** direction зүгт явна; гарц түгжээтэй бөгөөд цүнхэнд тохирох түлхүүр байхгүй бол "Хаалга түгжээтэй!". */
     public String goRoom(String direction) {
         Room next = currentRoom.getExit(direction);
         if (next == null) {
             return "Тэр зүгт гарц алга!";
         }
+        if (currentRoom.isLocked(direction) && !tryUnlock(direction)) {
+            return "Хаалга түгжээтэй!";
+        }
         history.add(currentRoom);
         currentRoom = next;
         return currentRoom.getLongDescription();
     }
-    
+
+    /** Сүүлд ирсэн өрөө рүүгээ буцна; буцах газаргүй бол "Буцах газар алга!". */
+    public String goBack() {
+        if (history.isEmpty()) {
+            return "Буцах газар алга!";
+        }
+        currentRoom = history.remove(history.size() - 1);
+        return currentRoom.getLongDescription();
+    }
+
+    public String play(String line) {
+        return processCommand(parser.parse(line));
+    }
+
+    /** Цүнхэн дэх түлхүүр бүрээр direction зүгийн хаалгыг онгойлгохыг оролдоно; онгойвол true. */
+    public boolean tryUnlock(String direction) {
+        for (Item item : bag) {
+            if (item instanceof Key) {
+                Key key = (Key) item;
+                if (currentRoom.unlock(direction, key.getCode())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * name нэртэй эд зүйлийг цүнхнээс өрөөнд тавина: "Тавилаа: ном"; цүнхэнд байхгүй бол "Цүнхэнд тийм зүйл алга!".
+     * TODO: дугаартай for-оор bag-аас хай; олдвол bag.remove(i)-ийг currentRoom.addItem-д өг.
+     */
+    public String dropItem(String name) {
+        for (int i = 0; i < bag.size(); i++){
+        if (bag.get(i).getName().equals(name)){
+                currentRoom.addItem(bag.remove(i));
+                return "Тавилаа: " + name;
+            }
+        }
+        return "Цүнхэнд тийм зүйл алга!";
+    }
+
+    /**
+     * Ноутбук серверийн өрөөнд байвал true.
+     * TODO: currentRoom-ийн тайлбар "серверийн өрөөнд" бөгөөд hasItem("ноутбук").
+     */
+    public boolean hasWon() {
+        return currentRoom.getDescription().equals("серверийн өрөөнд") && currentRoom.hasItem("ноутбук");
+    }
+
+    public boolean carries(String name) {
+        for (Item item : bag) {
+            if (item.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public String takeItem(String name){
         Item item = currentRoom.removeItem(name);
         if ( item == null){
@@ -72,19 +128,7 @@ public class Game {
         bag.add(item);
         return "Авлаа: " + name;
     }
-    
-    public String play(String line) {
-        return processCommand(parser.parse(line));
-    }
-    
-    public String goBack(){
-        if (history.isEmpty()){
-            return "Буцах газар алга!";
-        }
-        currentRoom = history.remove(history.size() - 1);
-        return currentRoom.getLongDescription();
-    }
-    
+
     public String processCommand(Command command){
         String word = command.getCommandWord();
         if (word == null){
@@ -103,7 +147,7 @@ public class Game {
             if (!command.hasSecondWord()){
                 return "Юуг авах вэ?";
             }
-             return takeItem(command.getSecondWord());
+            return takeItem(command.getSecondWord());
         }
         if (word.equals("quit")){
             return "Баяртай!";
@@ -113,6 +157,5 @@ public class Game {
         }
         return "Ийм команд мэдэхгүй: " + word;
     }
-    
-    
+
 }

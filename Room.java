@@ -8,6 +8,7 @@ public class Room {
     private String description;
     private HashMap<String, Room> exits;
     private ArrayList<Item> items;
+    private HashMap<String, String> locks;
 
     /** roomDescription тайлбартай, гарцгүй өрөө. */
     public Room(String roomDescription) {
@@ -34,10 +35,21 @@ public class Room {
      * TODO: exits-ээс ав.
      */
     public Room getExit(String direction) {
-        if (direction == null){
-            return null;
-        }
         return exits.get(direction);
+    }
+    
+     /** direction зүгийн гарц түгжээтэй бол true. */
+    public boolean isLocked(String direction) {
+        return locks.containsKey(direction);
+    }
+    
+      /** code нь direction зүгийн түгжээний код бол түгжээг авч true; үгүй бол false. */
+    public boolean unlock(String direction, String code) {
+        if (code.equals(locks.get(direction))) {
+            locks.remove(direction);
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -75,9 +87,23 @@ public class Room {
         }
         return null;
     }
+    
+    /** name нэртэй эд зүйл өрөөнд байвал true. */
+    public boolean hasItem(String name) {
+        for (Item item : items) {
+            if (item.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
 
-    /** "Чи ангид байна." ба дараагийн мөрөнд гарцууд. */
-    public String getLongDescription() {
-        return "Чи " + description + " байна.\n" + getExitString();
+       public String getLongDescription() {
+        String text = "Чи " + description + " байна.\n" + getExitString();
+        if (!items.isEmpty()) {
+            text = text + "\n" + getItemString();
+        }
+        return text;
     }
 }

@@ -8,12 +8,14 @@
 public class Item
 {
     private String name;
-    
-    public Item(String itemName){
+
+    /** itemName нэртэй эд зүйл ("ном" гэх мэт). */
+    public Item(String itemName) {
         name = itemName;
     }
-    
-    public String getName(){
+
+    /** Эд зүйлийн нэр. */
+    public String getName() {
         return name;
     }
 }
