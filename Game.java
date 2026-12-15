@@ -1,13 +1,14 @@
 import java.util.ArrayList;
+
 /**
  * Game — iCode кампусын текст адал явдал.
- * Өрөөнүүдийг үүсгэж холбоно, тоглогч аль өрөөнд байгааг санана.
+ * Өрөөнүүдийг үүсгэж холбоно, тоглогч аль өрөөнд байгаа, хаанаас ирсэн, цүнхэнд юу байгааг санана.
  */
 public class Game {
     private Room currentRoom;
-    private String description;
-    private ArrayList<Item> bag;
     private Parser parser;
+     private String description;
+    private ArrayList<Item> bag;
     private ArrayList<Room> history;
 
     /** Газрын зургийг үүсгээд гудамжнаас эхэлнэ. */
@@ -18,7 +19,7 @@ public class Game {
         Room lab = new Room("компьютерын лабораторид");
         Room library = new Room("номын санд");
         Room cafe = new Room("цайны газарт");
-        Room restroom = new Room("Угаалгын өрөө");
+        Room server = new Room("серверийн өрөөнд");
 
         outside.setExit("east", lobby);
         lobby.setExit("west", outside);
@@ -30,17 +31,18 @@ public class Game {
         lab.setExit("west", lobby);
         library.setExit("west", classroom);
         cafe.setExit("north", lobby);
-        restroom.setExit("north", cafe);
-        cafe.setExit("south", restroom);
+        lab.setExit("east", server);
+        server.setExit("west", lab);
+        lab.lockExit("east", "server");
 
         classroom.addItem(new Item("ном"));
         classroom.addItem(new Item("маркер"));
         lab.addItem(new Item("ноутбук"));
-        cafe.addItem(new Item("түлхүүр"));
+        cafe.addItem(new Key("түлхүүр", "server"));
 
         currentRoom = outside;
-        bag = new ArrayList<>();
         parser = new Parser();
+        bag = new ArrayList<>();
         history = new ArrayList<>();
     }
 
@@ -72,6 +74,7 @@ public class Game {
         return currentRoom.getLongDescription();
     }
 
+    /** Тоглогчийн бичсэн мөрийг гүйцэтгээд хариуг буцаана. */
     public String play(String line) {
         return processCommand(parser.parse(line));
     }
@@ -111,6 +114,7 @@ public class Game {
         return currentRoom.getDescription().equals("серверийн өрөөнд") && currentRoom.hasItem("ноутбук");
     }
 
+    /** name нэртэй эд зүйл цүнхэнд байвал true. */
     public boolean carries(String name) {
         for (Item item : bag) {
             if (item.getName().equals(name)) {
@@ -120,42 +124,46 @@ public class Game {
         return false;
     }
 
-    public String takeItem(String name){
+    /** name нэртэй эд зүйлийг өрөөнөөс цүнхэнд хийнэ: "Авлаа: ном"; байхгүй бол "Энд тийм зүйл алга!". */
+    public String takeItem(String name) {
         Item item = currentRoom.removeItem(name);
-        if ( item == null){
+        if (item == null) {
             return "Энд тийм зүйл алга!";
         }
         bag.add(item);
         return "Авлаа: " + name;
     }
 
-    public String processCommand(Command command){
+    /**
+     * Командын эхний үгээр go, back, look, take, drop, help, quit-ийн аль нэгийг хийнэ.
+     * TODO: drop (хоёр дахь үггүй бол "Юуг тавих вэ?"; ялвал "\nЧи яллаа! Ноутбукийг серверт хүргэлээ." нэм), help.
+     */
+    public String processCommand(Command command) {
         String word = command.getCommandWord();
-        if (word == null){
+        if (word == null) {
             return "Юу хийх вэ?";
         }
-        if (word.equals("go")){
-            if (!command.hasSecondWord()){
+        if (word.equals("go")) {
+            if (!command.hasSecondWord()) {
                 return "Хаашаа явах вэ?";
             }
             return goRoom(command.getSecondWord());
         }
-        if (word.equals("look")){
+        if (word.equals("back")) {
+            return goBack();
+        }
+        if (word.equals("look")) {
             return currentRoom.getLongDescription();
         }
-        if (word.equals("take")){
-            if (!command.hasSecondWord()){
+        if (word.equals("take")) {
+            if (!command.hasSecondWord()) {
                 return "Юуг авах вэ?";
             }
             return takeItem(command.getSecondWord());
         }
-        if (word.equals("quit")){
+        if (word.equals("quit")) {
             return "Баяртай!";
-        }
-        if (word.equals("back")){
-            return goBack();
         }
         return "Ийм команд мэдэхгүй: " + word;
     }
-
 }

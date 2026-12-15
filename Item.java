@@ -1,12 +1,7 @@
-
 /**
- * Write a description of class Item here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Item — өрөөнд байх, тоглогчийн авч болох эд зүйл.
  */
-public class Item
-{
+public class Item {
     private String name;
 
     /** itemName нэртэй эд зүйл ("ном" гэх мэт). */

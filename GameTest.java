@@ -5,8 +5,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Game-ийн тест: кампус дотор явах.
  */
-public class GameTest 
-{
+public class GameTest {
     private Game game;
 
     @BeforeEach

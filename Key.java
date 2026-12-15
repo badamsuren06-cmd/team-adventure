@@ -1,12 +1,8 @@
-
 /**
- * Write a description of class Key here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Key — хаалга онгойлгодог эд зүйл.
+ * Item-ийн бүхнийг (нэр, getName) өвлөж, хаалганы код нэмнэ.
  */
-public class Key extends Item
-{
+public class Key extends Item {
     private String code;
 
     /** name нэртэй, doorCode кодтой хаалгыг онгойлгодог түлхүүр. */

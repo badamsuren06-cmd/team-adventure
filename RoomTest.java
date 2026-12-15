@@ -49,6 +49,18 @@ public class RoomTest {
     }
 
     @Test
+    public void noItemsString() {
+        assertEquals("Эд зүйл:", hall.getItemString());
+    }
+
+    @Test
+    public void itemStringKeepsTheOrder() {
+        hall.addItem(new Item("ном"));
+        hall.addItem(new Item("цүнх"));
+        assertEquals("Эд зүйл: ном цүнх", hall.getItemString());
+    }
+
+    @Test
     public void removeItemTakesItOut() {
         hall.addItem(new Item("ном"));
         hall.addItem(new Item("цүнх"));

@@ -1,18 +1,11 @@
-
-
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * The test class ParserTest.
- *
- * @author  (your name)
- * @version (a version number or a date)
+ * Parser-ийн тест: мөр → эхний ба хоёр дахь үг.
  */
-public class ParserTest
-{
+public class ParserTest {
     private Parser parser;
 
     @BeforeEach
