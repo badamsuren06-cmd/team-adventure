@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-
 /**
  * Game — iCode кампусын текст адал явдал.
  * Өрөөнүүдийг үүсгэж холбоно, тоглогч аль өрөөнд байгаа, хаанаас ирсэн, цүнхэнд юу байгааг санана.
@@ -161,6 +160,7 @@ public class Game {
             }
             return takeItem(command.getSecondWord());
         }
+        
         if (word.equals("quit")) {
             return "Баяртай!";
         }
